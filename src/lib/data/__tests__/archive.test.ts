@@ -245,4 +245,9 @@ describe('아카이브 목록 도우미', () => {
     expect(filterArchive(list, '', ' 채용 ').map((p) => p.id)).toEqual(['b']);
     expect(filterArchive(list, '자격증', '채용')).toEqual([]);
   });
+
+  it('filterArchive: 영문 제목은 대소문자 구분 없이 찾는다', () => {
+    const list = [post('a', { title: 'SQLD 합격 후기', topic: '자격증' }), post('b', { title: '채용 안내', topic: '채용공고' })];
+    expect(filterArchive(list, '', 'sqld').map((p) => p.id)).toEqual(['a']);
+  });
 });

@@ -10,7 +10,8 @@ export default function PaybackCard({ payback: p, formUrl }: { payback: Payback;
   const shown = rate.toFixed(1);
   const state = paybackState(Number(shown));
   const stateLabel = PAYBACK_STATE_LABEL[state];
-  const remain = p.budget - p.paid;
+  // 지급액이 예산을 넘겨도(시트 입력 오류·초과 지급) 남은 예산을 음수로 보여주지 않는다
+  const remain = Math.max(0, p.budget - p.paid);
   const valueText = `${shown}%, ${won(p.budget)} 중 ${won(p.paid)} 지급${stateLabel ? `, ${stateLabel}` : ''}`;
   return (
     <div className="card pb">

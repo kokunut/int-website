@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import AppLink from '@/components/AppLink';
+import AppLink, { isPlaceholderHref } from '@/components/AppLink';
 import ContestList from '@/components/ContestList';
 import { getContests } from '@/lib/data';
 import { contestStatus, dday, full } from '@/lib/date';
@@ -48,8 +48,8 @@ export default async function ContestPage() {
                 <Link className="btn" href={`/contest/${c.id}`}>
                   자세히 보기<span className="sr-only"> · {c.title}</span>
                 </Link>
-                {c.applyUrl && (
-                  <AppLink className="btn ghost" href={c.applyUrl}>
+                {!isPlaceholderHref(c.applyUrl) && (
+                  <AppLink className="btn ghost" href={c.applyUrl as string}>
                     참가 신청 ↗
                   </AppLink>
                 )}

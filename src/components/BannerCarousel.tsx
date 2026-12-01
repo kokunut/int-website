@@ -134,31 +134,34 @@ export default function BannerCarousel({ banners }: { banners: Banner[] }) {
           ))}
         </div>
       </div>
-      <div className="banner-ctrl">
-        <div className="dots-row">
-          {banners.map((_, k) => (
-            <button
-              key={k}
-              type="button"
-              className={k === index ? 'on' : undefined}
-              aria-label={`${k + 1}번 배너`}
-              aria-current={k === index ? 'true' : undefined}
-              onClick={() => go(k)}
-            ></button>
-          ))}
+      {/* 배너가 한 장이면 넘길 것이 없으므로 점·화살표를 그리지 않는다 */}
+      {total > 1 && (
+        <div className="banner-ctrl">
+          <div className="dots-row">
+            {banners.map((_, k) => (
+              <button
+                key={k}
+                type="button"
+                className={k === index ? 'on' : undefined}
+                aria-label={`${k + 1}번 배너`}
+                aria-current={k === index ? 'true' : undefined}
+                onClick={() => go(k)}
+              ></button>
+            ))}
+          </div>
+          <div className="arrows">
+            <button type="button" aria-label="이전 배너" onClick={() => go(index - 1)}>
+              ‹
+            </button>
+            <span className="count">
+              {index + 1} / {total}
+            </span>
+            <button type="button" aria-label="다음 배너" onClick={() => go(index + 1)}>
+              ›
+            </button>
+          </div>
         </div>
-        <div className="arrows">
-          <button type="button" aria-label="이전 배너" onClick={() => go(index - 1)}>
-            ‹
-          </button>
-          <span className="count">
-            {index + 1} / {total}
-          </span>
-          <button type="button" aria-label="다음 배너" onClick={() => go(index + 1)}>
-            ›
-          </button>
-        </div>
-      </div>
+      )}
     </>
   );
 }

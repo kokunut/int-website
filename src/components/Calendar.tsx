@@ -193,7 +193,7 @@ export default function Calendar({
           </div>
           <ul className="cal-list">
             {items.length > 0 ? (
-              items.map((e) => {
+              items.map((e, k) => {
                 const inner = (
                   <>
                     <i className={`mk mk-${e.cat}`}></i>
@@ -205,7 +205,7 @@ export default function Calendar({
                   </>
                 );
                 return (
-                  <li key={`${e.cat}-${e.start}-${e.title}`}>
+                  <li key={`${e.cat}-${e.start}-${e.end}-${e.title}-${k}`}>
                     {e.link ? (
                       <Link className="ev" href={e.link}>
                         {inner}

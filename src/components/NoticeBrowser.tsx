@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { isCardNews } from '@/lib/cardnews';
+import { matchesQuery } from '@/lib/search';
 import type { Notice } from '@/lib/types';
 import NoticeList from './NoticeList';
 
@@ -12,9 +13,8 @@ type Filter = (typeof FILTERS)[number];
 export default function NoticeBrowser({ notices }: { notices: Notice[] }) {
   const [filter, setFilter] = useState<Filter>('전체');
   const [query, setQuery] = useState('');
-  const q = query.trim();
   const matches = (n: Notice) => (filter === '전체' ? true : filter === '카드뉴스' ? isCardNews(n) : n.type === filter);
-  const shown = notices.filter((n) => matches(n) && n.title.includes(q));
+  const shown = notices.filter((n) => matches(n) && matchesQuery(n.title, query));
 
   return (
     <>

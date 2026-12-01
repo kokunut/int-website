@@ -1,3 +1,4 @@
+import { matchesQuery } from './search';
 import type { ArchiveCategory, ArchivePost } from './types';
 
 /** 분류 코드 -> 화면 이름 (메뉴·제목·배지) */
@@ -31,8 +32,7 @@ export function topicsOf(list: ArchivePost[], preset: readonly string[]): string
   return [...known, ...extra];
 }
 
-/** 주제 탭 + 제목 검색. topic 이 빈 문자열이면 전체 */
+/** 주제 탭 + 제목 검색(대소문자 무시). topic 이 빈 문자열이면 전체 */
 export function filterArchive(list: ArchivePost[], topic: string, query: string): ArchivePost[] {
-  const q = query.trim();
-  return list.filter((p) => (topic === '' || p.topic === topic) && p.title.includes(q));
+  return list.filter((p) => (topic === '' || p.topic === topic) && matchesQuery(p.title, query));
 }
