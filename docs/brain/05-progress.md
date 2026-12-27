@@ -46,3 +46,4 @@
 | 2026-11-04 | #51 | (본 PR) | 페이백 미터 시각화(dataviz 기준): 큰 숫자 Pretendard 800·비례 숫자, 미터 토큰(`--meter-*`)·그라데이션 제거, 80%/95% 경고·위급(`paybackState`, 아이콘+글자), `role="meter"`+금액 `aria-valuetext`, 호버·포커스 툴팁(CSS). 단위·E2E 추가, 브랜드·운영 문서 반영 |
 | 2026-11-04 | #54 | (본 PR) | SEO: 페이지별 description(정적 표+상세 요약 `summarize`)·canonical(`pageMetadata`), 기본 공유 이미지 `opengraph-image.tsx`, JSON-LD(`JsonLd`: Organization·WebSite·FAQPage·Event), 미리보기 배포 noindex(`isPreviewDeploy`, robots·metadata), 구글·네이버 소유 확인 환경변수, 단위·E2E 추가, 운영 매뉴얼 4-2. 사람이 할 일: Search Console·서치어드바이저 등록 후 환경변수 입력 |
 | 2026-11-05 | #56 | (본 PR) | 이슈 템플릿: 간단 작성(이슈 폼, 텍스트 상자 1개)·기능 요청 상세·버그 신고 상세·`config.yml`, 워크플로 문서 "이슈 작성"·운영 매뉴얼 "사이트 수정 요청하기" |
+| 2026-12-28 | - | (본 PR) | 폰트 교체: 제목(Gmarket Sans)·본문(Pretendard) → Paperlogy 6종(400~900, woff2), 공유 이미지 폰트, `pretendard` 패키지 제거, 제목 자간 -.01em 통일, ADR-018 |

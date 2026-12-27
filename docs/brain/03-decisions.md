@@ -43,7 +43,7 @@
 - 이유: 비밀키·권한 설정이 줄어 다음 집행부 인수인계가 쉽고, 의존성이 없으며, 노출 범위가 게시한 집계 탭으로 제한됨. 한계: iCal 반복 일정 미지원.
 
 ## ADR-009 웹폰트 자체 호스팅 (Pretendard 가변 dynamic-subset)
-- 2026-11-01 · 채택
+- 2026-11-01 · ADR-018로 대체
 - 결정: CDN `<link>` 대신 `pretendard`(1.3.9) npm 패키지의 `pretendardvariable-dynamic-subset.css`를 `layout.tsx`에서 import해 번들에 포함한다. `font-family`는 `'Pretendard Variable', Pretendard, …`. 폰트 CSS는 `font-display: swap`.
 - 이유: 외부 CSS가 렌더링을 약 950ms 차단했고 외부 도메인 의존이 생김. dynamic-subset은 화면에 쓰인 글자 조각만 받아 전송량이 작음.
 
@@ -88,3 +88,8 @@
 - 2026-11-01 · 채택
 - 결정: `@vercel/analytics`, `@vercel/speed-insights`를 쓰고 `layout.tsx`(서버 컴포넌트)에서 `isVercelProduction()`(`process.env.VERCEL_ENV === "production"`)일 때만 `<Analytics />`, `<SpeedInsights />`를 렌더한다. 커스텀 이벤트(`popup_detail`, `payback_apply`, `kakao_fab`)는 `src/lib/analytics.ts`의 `EVENTS`로 상수화하고, 클라이언트에서는 `next.config.ts`가 주입한 `NEXT_PUBLIC_ANALYTICS`가 `1`일 때만 전송한다(그 외 no-op). `track`은 이벤트 발생 시 동적 import 해 초기 JS에 포함하지 않는다.
 - 이유: 무료이고 쿠키·개인 식별 정보가 없다. 미리보기(Preview) 배포도 `VERCEL=1`이라 집행부·리뷰어 트래픽이 섞이므로 운영(Production)만 집계한다. Vercel 밖(로컬 `next start`, CI)에서는 `/_vercel/insights/script.js`가 404여서 E2E 콘솔 에러 검사와 Lighthouse 권장사항이 실패한다. 한계: 커스텀 이벤트는 유료 플랜 기능일 수 있어 무료 플랜에서는 페이지뷰만 보일 수 있음(확인 필요).
+
+## ADR-018 사이트 전체 폰트를 Paperlogy로 통일
+- 2026-12-28 · 채택 (ADR-009 대체)
+- 결정: 제목·본문 모두 Paperlogy 6종(400~900)을 `next/font/local`로 자체 호스팅한다(`--font-paperlogy`, `preload: false`, `swap`). `pretendard` 패키지는 제거한다.
+- 이유: 학생회가 선본 이후 폰트를 Paperlogy로 바꿨고, 굵기 단계가 많아 위계를 나누기 쉽다. 한계: 굵기마다 약 160KB라 Pretendard dynamic-subset보다 첫 방문 전송량이 크다.

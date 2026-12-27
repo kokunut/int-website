@@ -11,9 +11,9 @@ const BG = '#181A16';
 const BRAND = '#548AEC';
 
 export default async function OpengraphImage() {
-  // satori 는 woff2 를 지원하지 않아 otf 를 직접 읽는다
+  // satori 는 woff2 를 지원하지 않아 ttf 를 직접 읽는다
   const [font, logoSvg] = await Promise.all([
-    readFile(path.join(process.cwd(), 'node_modules/pretendard/dist/public/static/Pretendard-Bold.otf')),
+    readFile(path.join(process.cwd(), 'src/app/fonts/Paperlogy-Bold.ttf')),
     readFile(path.join(process.cwd(), 'public/brand/logo.svg'), 'utf8'),
   ]);
   const logo = `data:image/svg+xml;base64,${Buffer.from(logoSvg.replace(/currentColor/g, BRAND)).toString('base64')}`;
@@ -30,7 +30,7 @@ export default async function OpengraphImage() {
           padding: '0 96px',
           background: BG,
           color: '#ffffff',
-          fontFamily: 'Pretendard',
+          fontFamily: 'Paperlogy',
         }}
       >
         <img src={logo} alt="" width={357} height={134} />
@@ -38,6 +38,6 @@ export default async function OpengraphImage() {
         <div style={{ fontSize: 56, fontWeight: 700, lineHeight: 1.3, display: 'flex' }}>인트 · 세종대학교 인공지능융합대학 학생회</div>
       </div>
     ),
-    { ...size, fonts: [{ name: 'Pretendard', data: font, weight: 700, style: 'normal' }] },
+    { ...size, fonts: [{ name: 'Paperlogy', data: font, weight: 700, style: 'normal' }] },
   );
 }

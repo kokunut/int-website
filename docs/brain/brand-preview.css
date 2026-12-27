@@ -5,7 +5,7 @@
   --brand:#548AEC; --accent:#181A16; --accent-ink:#ffffff;
   --brand-grad:linear-gradient(90deg,#181A16 0%,#548AEC 100%);
   --cat-academic:#181A16; --cat-event:#548AEC; --cat-contest:#181A16;
-  --font-display:'Gmarket Sans','GmarketSans','Noto Sans KR','Pretendard Variable',Pretendard,sans-serif;
+  --font-display:'Paperlogy','Noto Sans KR',sans-serif;
 }
 body{background:var(--page)}
 h1,h2,.bn-word,.pb-big,.logo-sub{font-family:var(--font-display)}

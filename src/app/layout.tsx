@@ -11,18 +11,20 @@ import { getSiteLinks } from '@/lib/data';
 import { buildNav } from '@/lib/nav';
 import { PAGE_DESCRIPTIONS, organizationJsonLd, verificationMeta, websiteJsonLd } from '@/lib/seo';
 import { getSiteUrl, isPreviewDeploy, isVercelProduction } from '@/lib/site';
-import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import './globals.css';
 
-const gmarket = localFont({
+const paperlogy = localFont({
   src: [
-    { path: './fonts/GmarketSansMedium.woff2', weight: '500', style: 'normal' },
-    { path: './fonts/GmarketSansBold.woff2', weight: '700', style: 'normal' },
+    { path: './fonts/Paperlogy-Regular.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/Paperlogy-Medium.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/Paperlogy-SemiBold.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/Paperlogy-Bold.woff2', weight: '700', style: 'normal' },
+    { path: './fonts/Paperlogy-ExtraBold.woff2', weight: '800', style: 'normal' },
+    { path: './fonts/Paperlogy-Black.woff2', weight: '900', style: 'normal' },
   ],
-  variable: '--font-display',
+  variable: '--font-paperlogy',
   display: 'swap',
   preload: false,
-  fallback: ['Noto Sans KR', 'Pretendard Variable', 'Pretendard', 'sans-serif'],
 });
 
 export const viewport: Viewport = { themeColor: '#181A16' };
@@ -44,7 +46,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const links = await getSiteLinks();
   return (
-    <html lang="ko" className={gmarket.variable}>
+    <html lang="ko" className={paperlogy.variable}>
       <body>
         <a className="skip-link" href="#app">
           본문 바로가기

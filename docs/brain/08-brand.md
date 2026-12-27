@@ -22,10 +22,11 @@
 ## 폰트
 | 역할 | 폰트 | 파일 |
 | --- | --- | --- |
-| 메인(제목·로고 옆 문구·큰 숫자) | Gmarket Sans (Bold, Medium) | `src/app/fonts/GmarketSans*.woff2` |
-| 본문 (16px) | Pretendard Medium | `pretendard` npm 패키지 (기존) |
+| 제목·큰 숫자 | Paperlogy Bold 700 · ExtraBold 800 · Black 900 | `src/app/fonts/Paperlogy-*.woff2` |
+| 본문 (16px) | Paperlogy Regular 400 · Medium 500 · SemiBold 600 | 위와 같음 |
+| 공유 이미지(OG) | Paperlogy Bold | `src/app/fonts/Paperlogy-Bold.ttf` (satori가 woff2 미지원) |
 
-라이선스: G마켓 산스는 무료·상업적 사용 가능, 폰트 파일 자체 판매 금지 (출처: G마켓 공식 배포, 확인 필요).
+라이선스: Paperlogy는 SIL Open Font License 1.1 (폰트 파일의 라이선스 정보 기준). 2026-12-28 디자인 변경으로 Gmarket Sans·Pretendard에서 교체, 학생회 제공 ttf를 woff2로 변환.
 
 ## 구현 위치 (#37)
 | 항목 | 위치 |
@@ -33,7 +34,7 @@
 | 색 토큰 | `src/app/globals.css`의 `:root` (`--brand`, `--accent`, `--page`, `--line`, `--text`, `--brand-grad`) |
 | 컴포넌트 규칙 | `src/app/globals.css` (`.banner`, `.footer`, `.fab` 등) |
 | 로고 컴포넌트 | `src/components/Logo.tsx` (인라인 SVG, `currentColor`) — 헤더 30px, 푸터 34px |
-| 폰트 등록 | `src/app/layout.tsx` (`next/font/local`, `--font-display`, `preload: false`) |
+| 폰트 등록 | `src/app/layout.tsx` (`next/font/local`, `--font-paperlogy`, `preload: false`) |
 | 파비콘 | `src/app/icon.svg` (잉크 배경 + 블루 로고) |
 | `theme-color` | `src/app/layout.tsx`의 `viewport` (`#181A16`) |
 

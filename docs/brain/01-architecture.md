@@ -5,7 +5,7 @@
 | --- | --- | --- |
 | 프레임워크 | Next.js (App Router) + TypeScript | ISR로 노션·구글 데이터를 서버에서 읽고 캐시 |
 | 스타일 | 일반 CSS (`src/app/globals.css`) + CSS 변수 | 초안 CSS를 그대로 옮겨 디자인 손실 최소화 |
-| 폰트 | Pretendard (CDN) | 초안과 동일 |
+| 폰트 | Paperlogy (자체 호스팅, `next/font/local`) | ADR-018 |
 | 테스트 | Vitest | 날짜·캘린더·팝업 로직 단위 테스트 |
 | E2E 테스트 | Playwright | `e2e/` — 데스크톱(1280)·모바일(Pixel 7). 시계를 2026-11-01 12:00 KST로 고정, 외부 폰트 차단, 포트 3100. Vitest는 `e2e/**` 제외 |
 | 배포 | Vercel | 무료, ISR 지원 |
@@ -74,7 +74,7 @@ public/                   # 정적 파일 (로고, 이미지)
 - 공용 로직은 `src/lib/seo.ts`: `pageMetadata({ title, description, path })`(설명·canonical·OG·트위터), `summarize(text, max)`(공백 정리 후 120자 이내로 자르고 "…"), 정적 페이지 설명 표(`PAGE_DESCRIPTIONS`·`DOC_DESCRIPTIONS`·`ARCHIVE_DESCRIPTIONS`, 80~120자·서로 다름·테스트로 보장), JSON-LD 빌더.
 - 모든 페이지는 `alternates.canonical` 을 경로로 넣는다(`metadataBase` 로 절대 URL). 페이지가 `openGraph` 를 지정하면 layout 값이 통째로 대체되므로 반드시 `pageMetadata` 를 거친다. 새 페이지를 만들 때도 같은 방식으로.
 - 상세 페이지 설명은 본문·`desc` 등 기존 필드를 `detailDescription` 으로 요약, 비면 대체 문구.
-- 기본 공유 이미지: `src/app/opengraph-image.tsx`(1200×630, `next/og`, Pretendard Bold `.otf` 를 `readFile` — satori 는 woff2 미지원). 카드뉴스 공지는 첫 장 이미지를 계속 쓴다.
+- 기본 공유 이미지: `src/app/opengraph-image.tsx`(1200×630, `next/og`, Paperlogy Bold `.ttf` 를 `readFile` — satori 는 woff2 미지원). 카드뉴스 공지는 첫 장 이미지를 계속 쓴다.
 - JSON-LD: 공용 `JsonLd` 컴포넌트(서버 렌더, `<` 를 `<` 로 이스케이프). layout 에 `Organization`·`WebSite`, `/faq` 에 `FAQPage`, `/contest/[id]` 에 `Event`. `sameAs` 는 자리표시자(호스트만 있는 주소)를 제외한 실제 주소만.
 - 미리보기 noindex: `isPreviewDeploy()`(`VERCEL_ENV` 가 있고 production 이 아님)일 때 `robots.txt` 는 `disallow: /`, layout 은 `robots: { index: false, follow: false }`.
 - 소유 확인: `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`·`NEXT_PUBLIC_NAVER_SITE_VERIFICATION` 이 있을 때만 `verification` 메타(`verificationMeta`). 등록 방법은 [06-content-ops.md](06-content-ops.md) 4-2.
