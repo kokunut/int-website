@@ -26,7 +26,7 @@
 | 본문 (16px) | Paperlogy Regular 400 · Medium 500 · SemiBold 600 | 위와 같음 |
 | 공유 이미지(OG) | Paperlogy Bold | `src/app/fonts/Paperlogy-Bold.ttf` (satori가 woff2 미지원) |
 
-라이선스: Paperlogy는 SIL Open Font License 1.1 (폰트 파일의 라이선스 정보 기준). 2026-12-28 디자인 변경으로 Gmarket Sans·Pretendard에서 교체, 학생회 제공 ttf를 woff2로 변환.
+라이선스: Paperlogy는 SIL Open Font License 1.1 (원문: `src/app/fonts/Paperlogy-OFL.txt`, 폰트 상세: [09-font-paperlogy.md](09-font-paperlogy.md)). 2026-12-28 디자인 변경으로 Gmarket Sans·Pretendard에서 교체, 학생회 제공 ttf를 woff2로 변환.
 
 ## 구현 위치 (#37)
 | 항목 | 위치 |
